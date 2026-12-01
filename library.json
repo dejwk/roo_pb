@@ -1,6 +1,6 @@
 {
     "name": "roo_pb",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Lightweight C++17 protocol buffers for byte buffers with roo_io utilities with independent Python generation",
     "license": "MIT",
     "keywords": [

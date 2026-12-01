@@ -1,3 +1,11 @@
+# roo_pb 1.0.1
+
+- Fix serialization of implicit-presence proto3 `float` and `double` fields so negative zero round-trips with its sign preserved. Positive zero is still omitted. Thanks to Erik N. for the report.
+- Fix README links to documentation, examples, benchmarks, and the license so they work from the PlatformIO Registry.
+- Update the Bazel development dependency `roo_testing` from 2.7.0 to 2.7.1.
+
+---
+
 # roo_pb 1.0.0
 
 - Bounded and dynamic strings and bytes now use length-delimited storage without a trailing NUL. Replace `c_str()` with `view()` or pass `data()` with `size()`. Bounded and dynamic strings support implicit, allocation-free conversion to `roo::string_view`, plus view assignment and generated field setters. Views preserve embedded NULs and borrow storage until mutation or destruction. `BoundedString<N>` and `max_bytes = N` still allow N payload bytes. Wire encoding stays compatible. Rebuild consumers for the new object layouts.
