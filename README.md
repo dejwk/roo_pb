@@ -70,8 +70,8 @@ independent contexts: set_field_encoder() establishes presence, while
 set_field_decoder() only registers a handler. Callbacks take Input&/Output&.
 Encoders prepend payload, length and
 tag in that order, and visit repeated occurrences in reverse order. Transport
-and framing are the application's responsibility. See the [design](docs/design.md)
-and [semantics](docs/semantics.md) for ownership and error contracts.
+and framing are the application's responsibility. See the [design](https://github.com/dejwk/roo_pb/blob/main/docs/design.md)
+and [semantics](https://github.com/dejwk/roo_pb/blob/main/docs/semantics.md) for ownership and error contracts.
 
 ## Diagnostics
 
@@ -85,7 +85,7 @@ LOG(INFO) << "Received: " << received.DebugString();
 ```
 
 The method returns an owning `std::string`. It shares one output buffer across
-nested messages and never invokes callbacks. See [diagnostic formatting](docs/debug.md)
+nested messages and never invokes callbacks. See [diagnostic formatting](https://github.com/dejwk/roo_pb/blob/main/docs/debug.md)
 for limits, formatting rules, and allocation behavior.
 
 ## Features and scope
@@ -117,17 +117,17 @@ Supported features and limitations:
   well-known-type convenience APIs are not implemented. Unknown wire groups are
   safely skipped. Ordinary well-known-shaped messages can be declared locally.
 - No hardware timing, flash-size parity or exhaustive protocol conformance claim
-  is made. See [validation](docs/validation.md) for actual checks and measurements.
+  is made. See [validation](https://github.com/dejwk/roo_pb/blob/main/docs/validation.md) for actual checks and measurements.
 
 ## Documentation
 
-- [Library design](docs/design.md)
-- [Compiler and storage configuration](docs/compiler.md)
-- [Storage ownership and capacity](docs/storage.md)
-- [Message semantics, callbacks and extensions](docs/semantics.md)
-- [Validation and limitations](docs/validation.md)
-- [Telemetry example](examples/telemetry/main.cpp)
-- [Callback and extensions example](examples/callbacks/README.md)
+- [Library design](https://github.com/dejwk/roo_pb/blob/main/docs/design.md)
+- [Compiler and storage configuration](https://github.com/dejwk/roo_pb/blob/main/docs/compiler.md)
+- [Storage ownership and capacity](https://github.com/dejwk/roo_pb/blob/main/docs/storage.md)
+- [Message semantics, callbacks and extensions](https://github.com/dejwk/roo_pb/blob/main/docs/semantics.md)
+- [Validation and limitations](https://github.com/dejwk/roo_pb/blob/main/docs/validation.md)
+- [Telemetry example](https://github.com/dejwk/roo_pb/blob/main/examples/telemetry/main.cpp)
+- [Callback and extensions example](https://github.com/dejwk/roo_pb/blob/main/examples/callbacks/README.md)
 
 ## Bazel code generation
 
@@ -144,7 +144,7 @@ roo_pb_library(
 Add `:messages` to a C++ target's `deps` and include `"device.pb.h"`. The rule
 supplies generated headers and the runtime, supports imported schemas through
 `deps`, and rebuilds when schemas, sidecars, or compiler sources change.
-See [Bazel protobuf libraries](docs/bazel.md) for paths, imports, and module setup.
+See [Bazel protobuf libraries](https://github.com/dejwk/roo_pb/blob/main/docs/bazel.md) for paths, imports, and module setup.
 
 ## Build and test
 
@@ -185,11 +185,11 @@ directly needs no packaging tools.
 
 ## On-device benchmarks
 
-The [ESP32 comparison](benchmarks/esp32/README.md) builds selectable roo_pb and
+The [ESP32 comparison](https://github.com/dejwk/roo_pb/blob/main/benchmarks/esp32/README.md) builds selectable roo_pb and
 nanopb backends from the same schemas, validates their wire output, and captures
 serialization/deserialization timings for flat, repeated and nested workloads.
 
 ## License
 
-[MIT](LICENSE). Generated schema-specific code contains no Google protobuf
+[MIT](https://github.com/dejwk/roo_pb/blob/main/LICENSE). Generated schema-specific code contains no Google protobuf
 implementation code.
