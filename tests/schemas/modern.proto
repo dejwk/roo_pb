@@ -16,6 +16,11 @@ message Modern {
   repeated int32 pair = 10;
 }
 
+message SignedZero {
+  double real64 = 1;
+  float real32 = 2;
+}
+
 // Seventeen presence flags exercise packing across three bytes.
 message Presence {
   optional bool f0 = 1;

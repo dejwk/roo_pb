@@ -57,6 +57,36 @@ void Scalars() {
   assert(copy.payload().size() == 3 && copy.payload().data()[2] == 'b');
 }
 
+// Verifies implicit-presence floating fields omit +0 and round-trip -0.
+void SignedZero() {
+  test::SignedZero message;
+  uint8_t bytes[16];
+  size_t written = 0;
+  message.set_real64(0.0);
+  message.set_real32(0.0f);
+  assert(message.ByteSizeLong() == 0);
+  assert(roo_pb::Serialize(message, bytes, sizeof(bytes), written) ==
+         Status::kOk);
+  assert(written == 0);
+
+  message.set_real64(-0.0);
+  message.set_real32(-0.0f);
+  const uint8_t expected[] = {
+      0x09, 0, 0, 0, 0,    0, 0, 0, 0x80,  // Field 1, fixed64.
+      0x15, 0, 0, 0, 0x80,                 // Field 2, fixed32.
+  };
+  assert(roo_pb::Serialize(message, bytes, sizeof(bytes), written) ==
+         Status::kOk);
+  assert(written == sizeof(expected));
+  assert(message.ByteSizeLong() == written);
+  assert(std::memcmp(bytes, expected, written) == 0);
+
+  test::SignedZero copy;
+  assert(copy.ParseFromArray(bytes, written));
+  assert(copy.real64() == 0.0 && std::signbit(copy.real64()));
+  assert(copy.real32() == 0.0f && std::signbit(copy.real32()));
+}
+
 // Verifies mixed packed input, map replacement and same-member oneof merge.
 void Collections() {
   const unsigned char bytes[] = {8,   1,  10, 2,  2,  3,  8,  4,   18, 5, 10, 1,
@@ -177,6 +207,7 @@ void CallbacksAndUnknowns() {
 int main() {
   DefaultsAndMerge();
   Scalars();
+  SignedZero();
   Collections();
   CallbacksAndUnknowns();
 }
